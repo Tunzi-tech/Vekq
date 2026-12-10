@@ -80,15 +80,16 @@ The platform is expected to grow around these capabilities:
 
 Build in small, reviewable increments:
 
-1. Confirm the application stack and repository structure.
-2. Establish account identity and secure ownership boundaries.
-3. Implement Character creation, listing, switching, and editing.
-4. Implement Character profiles and visibility settings.
-5. Implement the first Content publishing flow.
-6. Implement discovery and basic interactions.
-7. Add relationships and discussions.
-8. Add Communities and messaging.
-9. Expand notifications, moderation, and activity history.
+1. Establish the Nuxt application scaffold. **(Started)**
+2. Design account identity and secure Person-to-Character ownership boundaries.
+3. Create and configure Ekqio's dedicated Supabase project.
+4. Define the initial schema and database authorization policies.
+5. Implement Character creation, listing, switching, and editing.
+6. Implement Character profiles and visibility settings.
+7. Implement the first Content publishing flow.
+8. Implement discovery and basic interactions.
+9. Add relationships, discussions, and Communities.
+10. Expand notifications, messaging, moderation, and activity history.
 
 The first usable milestone should let an authenticated Person create multiple Characters, switch between them, and manage each Character's independent public identity.
 
@@ -115,14 +116,30 @@ Development proceeds collaboratively:
 6. Commit focused changes and report the files and commit.
 7. Review the result and choose the next milestone.
 
-Do not silently make major product or technology decisions. Safe, reversible implementation details may use sensible defaults and should be explained.
+Do not silently make major product decisions. Safe, reversible implementation details may use sensible defaults and should be explained.
 
-## 9. Decisions still to confirm
+## 9. Confirmed technical foundation
 
-- Frontend framework and application structure.
-- Backend/API approach.
-- Authentication provider.
-- Database and authorization strategy.
-- Media storage and delivery.
+- **Application:** Nuxt 4 with Vue and TypeScript.
+- **Architecture:** Full-stack Nuxt modular monolith.
+- **Application backend:** Nuxt server routes for application-specific workflows and business logic.
+- **Backend infrastructure:** Supabase.
+- **Database:** Supabase PostgreSQL with RLS.
+- **Authentication:** Supabase Auth.
+- **Media:** Supabase Storage.
+- **Live updates:** Supabase Realtime where needed.
+- **Project isolation:** Ekqio has its own Supabase project, separate from Si.
+
+See [TECH_STACK.md](./TECH_STACK.md) for the responsibility boundaries and security principles.
+
+## 10. Decisions still to make
+
+- Exact Person and Character schema.
+- Account registration, verification, and recovery rules.
+- Character identity and disclosure settings.
+- Character visibility and participation rules.
+- RLS policies and permission matrix.
+- Initial content types and interaction rules.
+- Media limits, access policies, and moderation.
 - Hosting and deployment.
-- Exact first-release content and relationship behavior.
+- Final UI component system and visual language.
