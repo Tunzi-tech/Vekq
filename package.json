@@ -9,6 +9,7 @@
     "postinstall": "nuxt prepare"
   },
   "devDependencies": {
+    "@nuxtjs/supabase": "^2.1.0",
     "nuxt": "^4.7.1"
   }
 }
